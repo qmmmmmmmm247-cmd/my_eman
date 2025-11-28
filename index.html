@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة حب 2026 - الإصدار الفاخر المصحح</title>
+<style>
+/* ____________________ الأنماط الأساسية ____________________ */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #a228ff, #ff2d8d);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    direction: rtl;
+}
+
+/* القلوب المتحركة */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ffc0cb;
+    animation: float 5s linear infinite;
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+@keyframes float {
+    0% { transform: translateY(0) translateX(0); opacity: 0.7; }
+    50% { transform: translateY(-300px) translateX(50px); opacity: 0.9; }
+    100% { transform: translateY(-600px) translateX(-50px); opacity: 0; }
+}
+
+/* تنسيق الشاشات - **تم التعديل هنا لضمان عدم التداخل** */
+.screen {
+    display: none;
+    width: 95%;
+    max-width: 550px;
+    z-index: 2;
+    /* التعديلات لضمان التوسيط المطلق */
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    animation: zoomIn 0.7s ease-out;
+}
+.active { 
+    display: block; 
+}
+/* تعديل حركة الزوم لتشمل التوسيط */
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8) translate(-50%, -50%); } 
+    to { opacity: 1; transform: scale(1) translate(-50%, -50%); } 
+}
+
+
+/* تنسيق البطاقات العامة */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    border: 3px solid #ff2d8d;
+    transition: all 0.5s ease-in-out;
+}
+
+/* تنسيق العناوين والنصوص */
+h2, h1 {
+    color: #9b00d8;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+p {
+    color: #333;
+    line-height: 1.8;
+    text-align: right;
+    white-space: pre-wrap;
+    font-size: 18px; 
+}
+
+/* تنسيق حقل الإدخال والأزرار */
+input {
+    width: 85%;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 18px;
+    border: 2px solid #a228ff;
+    outline: none;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+    text-align: center;
+}
+#wrong { color: red; margin-top: 10px; display: none; font-weight: bold; }
+button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+button:hover { transform: scale(1.05); }
+#unlockBtn { width: 90%; background: #a228ff; color: white; margin-top: 10px; }
+#nextMsgBtn { display:none; width: 90%; background: #ff4fa1; color: white; margin-top: 20px; } /* مهم: تم إخفاؤه افتراضياً */
+#nextSongBtn, #nextFinalBtn { width: 90%; background: #ff4fa1; color: white; margin-top: 20px; }
+
+/* ____________________ شاشة الظرف المغلق (الشكل الجديد) ____________________ */
+#envelopeScreen {
+    cursor: pointer;
+    background: none;
+    height: 400px;
+    max-width: 450px;
+}
+#closedEnvelope {
+    /* تم تعديل هذا الجزء ليكون وسم Div فعلي داخل envelopeScreen */
+    background-color: #ff2d8d; /* لون الظرف الأحمر */
+    width: 90%;
+    height: 90%;
+    border: none;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    border-radius: 15px;
+    transition: transform 0.8s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+#envelopeScreen h1 {
+    color: #fff; 
+    text-shadow: 0 0 10px #000;
+    position: absolute;
+    z-index: 10;
+    animation: pulse 1s infinite alternate; 
+}
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* ____________________ شاشة الرسالة المفتوحة (الورقة الكبيرة) ____________________ */
+#messageScreen .card {
+    background: none;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+#messageContent {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    min-height: 400px; 
+    position: relative;
+    overflow: hidden; 
+    text-align: justify;
+    border-top: 10px solid #ff2d8d; /* شريط أحمر في الأعلى */
+}
+
+/* تنسيق الرسالة لتبدو مكتوبة على الورقة */
+#messageText p {
+    font-size: 17px;
+    color: #222;
+    line-height: 1.7;
+    margin-top: 0;
+    padding-top: 10px; /* تم تقليله لوجود الشريط الأحمر */
+    text-align: right;
+}
+
+/* شاشة الأغنية والختام */
+#songCard {
+    background: #ffc0cb; 
+    border: 3px solid #9b00d8;
+}
+#songCard h2 {
+    color: #6a0dad;
+}
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+#finalScreen .card {
+    background: none; 
+    box-shadow: none; 
+    border: none;
+}
+#finalScreen h1 {
+    color: white; 
+    text-shadow: 0 0 10px #ff2d8d; 
+}
+#finalScreen p {
+    color: white; 
+    background: rgba(255,255,255, 0.2); 
+    padding: 20px; 
+    border-radius: 15px; 
+    border: 2px dashed #ffc0cb; 
+    min-height: auto;
+    font-size: 24px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<script>
+// إنشاء القلوب المتحركة
+for(let i=0;i<20;i++){
+    let heart=document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML='💗';
+    heart.style.left=Math.random()*100+'%';
+    heart.style.fontSize=(15+Math.random()*30)+'px';
+    heart.style.animationDuration=(3+Math.random()*5)+'s';
+    heart.style.animationDelay=(Math.random()*5)+'s';
+    document.body.appendChild(heart);
+}
+</script>
+
+<div id="passwordScreen" class="screen active">
+    <div class="card" id="passwordCard">
+        <h2>  خشي بعيد ميلادك يقلب💖</h2>
+        <input type="password" id="pass" placeholder="أدخل كلمة السر السرية...">
+        <button id="unlockBtn" onclick="checkPassword()">فتح القفل 🔓</button>
+        <p id="wrong">❌ كلمة السر غلط. حاول مجدداً.</p>
+    </div>
+    <button id="nextMsgBtn" onclick="showScreen('envelopeScreen')">إلى الرسالة 💌</button>
+</div>
+
+<div id="envelopeScreen" class="screen" onclick="openAndShowMessage()">
+    <div id="closedEnvelope">
+        <h1>  :
+
+😂دوسي عليه 👆</h1>
+    </div>
+</div>
+
+<div id="messageScreen" class="screen">
+    <div class="card">
+        <div id="messageContent">
+             <h2 style="text-align: center; color: #9b00d8; margin-top: 10px;">مناسبة دخولنا على 2026 ♥</h2>
+             <div id="messageText">
+                 <p>
+                     خلاص دخلين على 2026 وانا معايا اجمل صديقه انا بحبها واجمل صدفه انا داخل بيها 2026.<br><br>
+                     اه هي صدفه جت في وقت مكناش نتوقعه بس الي اعرفو انها جت في وقتها المناسب.<br><br>
+                     ربنا يخليكي ليا يروحي ويدوم بينا الايام والسنين مش عارفين الزمن والدنيا مخبيلنا اي لسه.<br><br>
+                     بس لو جه يوم وخلاص بعدنا مهما كان السبب ودي حاجه مش اتمناها.<br><br>
+                     عموما عايزك تعرفي انك اجمل ذكري حاجه حدني فاكرها دايما لانك فعلا اول مره اشوف حد نضيف من جوه وعلي طبيعته.<br><br>
+                     الدنيا مش بتدينا كل يوم حد حلو مش حطول عليكي وحبيت اكتبلك الرساله دي بشكل الي اتني شايفاه ده شفتها علي النت الصراحه قلت والله متغلا عليكي يروحي 😂💗
+                 </p>
+             </div>
+        </div>
+        <button id="nextSongBtn" onclick="showScreen('songScreen')">الخطوة القادمة 😍🎶</button>
+    </div>
+</div>
+
+<div id="songScreen" class="screen">
+    <div class="card" id="songCard">
+        <h2>:😂 اغنيه حزينه عارفك بتحبيها يقلب🎵</h2>
+        <audio id="song" controls autoplay>
+            <source src="https://serv100.albumaty.com/2024/Albumaty.Com_tamr_aashwr_ana_mkrhtwsh.mp3" type="audio/mpeg">
+        </audio>
+        <button id="nextFinalBtn" onclick="showScreen('finalScreen')">رسالة النهاية 💖</button>
+    </div>
+</div>
+
+<div id="finalScreen" class="screen">
+    <div class="card">
+        <h1>رسالتي الاخيره 👑</h1>
+        <p> مهما ودتنا الدنيا ولفت بينا، هتفضلي دايمًا أغلى حد عندي يا روحي 💗💗 </p>
+    </div>
+</div>
+
+<script>
+function showScreen(id){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function checkPassword(){
+    let pass = document.getElementById("pass").value;
+    const nextMsgBtn = document.getElementById("nextMsgBtn");
+    
+    // كلمة السر هي "1234"
+    if(pass === "662007"){
+        document.getElementById("passwordCard").style.display = "none";
+        document.getElementById("wrong").style.display = "none";
+        // إظهار زر الانتقال للظرف
+        nextMsgBtn.style.display = "inline-block";
+        // يمكنك هنا اختيار الانتقال مباشرةً دون الحاجة للزر
+        // showScreen('envelopeScreen'); 
+    } else {
+        document.getElementById("wrong").style.display = "block";
+        nextMsgBtn.style.display = "none";
+    }
+}
+
+// دالة الحركة لفتح الظرف وعرض الرسالة
+function openAndShowMessage(){
+    // ملاحظة: تم تعديل هذا ليستخدم ID الظرف الفعلي
+    const closedEnvelope = document.getElementById('closedEnvelope'); 
+    
+    // 1. حركة التحول: يتم تدوير الظرف ليعطي إحساساً بالانفتاح المفاجئ
+    closedEnvelope.style.transform = 'scale(0) rotateY(180deg)'; 
+
+    // 2. بعد اكتمال الحركة، يتم الانتقال إلى شاشة الرسالة المفتوحة
+    setTimeout(() => {
+        showScreen('messageScreen');
+        // إعادة تهيئة الظرف لحركة الرجوع إذا احتاج الأمر
+        closedEnvelope.style.transform = 'scale(1) rotateY(0deg)'; 
+    }, 800); 
+}
+</script>
+</body>
+</html>
